@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficina Scratch: Corrida Cósmica</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter como padrão */
+        body {
+            font-family: "Inter", sans-serif;
+        }
+        /* Estilo para o link ativo no menu */
+        .sidebar-link.active {
+            background-color: #4f46e5; /* indigo-600 */
+            color: #ffffff;
+            font-weight: 600;
+        }
+        /* Estilos para a barra de rolagem (opcional, mas melhora a aparência) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; /* gray-100 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8; /* gray-400 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b; /* gray-500 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        
+        <!-- Botão do Menu Mobile -->
+        <div class="md:hidden flex justify-between items-center p-4 bg-gray-900 text-white shadow-md sticky top-0 z-20">
+            <h2 class="text-xl font-bold">Menu da Oficina</h2>
+            <button id="mobileMenuButton" class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Barra Lateral (Sidebar) -->
+        <aside id="sidebar" class="hidden md:block w-full md:w-72 bg-gray-900 text-gray-200 p-6 md:sticky md:top-0 md:h-screen shadow-lg z-10">
+            <h1 class="text-2xl font-bold text-white mb-6 border-b border-gray-700 pb-2">Corrida Cósmica</h1>
+            <nav>
+                <ul class="space-y-2">
+                    <li><a href="#introducao" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-700 transition-colors duration-200">Introdução</a></li>
+                    <li><a href="#parte1" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-700 transition-colors duration-200">Parte 1: Cenário</a></li>
+                    <li><a href="#parte2" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-700 transition-colors duration-200">Parte 2: Movimento</a></li>
+                    <li><a href="#parte3" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-700 transition-colors duration-200">Parte 3: Estrelas</a></li>
+                    <li><a href="#parte4" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-700 transition-colors duration-200">Parte 4: Pontuação</a></li>
+                    <li><a href="#parte5" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-700 transition-colors duration-200">Parte 5: Cair no Chão</a></li>
+                    <li><a href="#desafio" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-700 transition-colors duration-200">Desafio Final</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+            
+            <!-- Seção de Conteúdo -->
+            <section id="introducao" class="content-section bg-white rounded-lg shadow-xl p-6 md:p-8 mb-10">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Introdução à Programação de Jogos com o Scratch</h2>
+                <p class="text-gray-700 mb-4">
+                    Esta atividade oferece uma imersão prática e divertida no universo do desenvolvimento de games, utilizando uma linguagem de programação visual baseada em blocos. Os participantes aprendem os conceitos fundamentais de lógica de programação, como variáveis, condicionais e laços de repetição, enquanto criam seu próprio jogo interativo.
+                </p>
+                <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-md">
+                    <h3 class="text-xl font-semibold text-indigo-800 mb-2">Objetivo: Corrida Cósmica</h3>
+                    <p class="text-indigo-700">
+                        Olá, equipe de programadores! Hoje, nossa missão é viajar para o espaço e criar nosso próprio video game chamado "Corrida Cósmica". Nele, vamos controlar uma nave espacial para coletar o máximo de estrelas cadentes que conseguirmos, marcando pontos a cada captura. Estão prontos para decolar na programação?
+                    </p>
+                    <p class="text-indigo-700 mt-2 font-semibold">
+                        Ferramenta: <a href="https://scratch.mit.edu/" target="_blank" class="underline hover:text-indigo-900">Scratch</a>
+                    </p>
+                </div>
+            </section>
+
+            <section id="parte1" class="content-section bg-white rounded-lg shadow-xl p-6 md:p-8 mb-10">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Parte 1: Preparando nosso Cenário Espacial</h2>
+                <p class="text-gray-700 mb-4">Vamos começar criando o universo do nosso jogo.</p>
+                <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                    <li>
+                        <strong>Abra o Scratch:</strong> Se o gatinho do Scratch estiver no palco, podemos nos despedir dele. Clique com o botão direito no "Ator1" (o gato) e escolha "apagar".
+                    </li>
+                    <li>
+                        <strong>Escolha um Cenário:</strong> Nosso jogo se passa no espaço! No canto inferior direito da tela, clique no ícone "Selecionar Cenário". Na biblioteca, escolha um cenário com tema espacial, como "Stars" ou "Galaxy".
+                    </li>
+                    <li>
+                        <strong>Escolha sua Nave (O Coletor):</strong> Agora, precisamos do nosso jogador principal. Clique no ícone de gatinho "Selecione um Ator". Na biblioteca, encontre e selecione uma nave espacial, como a "Rocketship". Vamos chamar esse ator de "Jogador".
+                    </li>
+                    <li>
+                        <strong>Posicione o Jogador:</strong> Arraste o seu ator "Jogador" para a parte de baixo da tela do jogo. É daqui que ele vai se mover para os lados.
+                    </li>
+                </ol>
+            </section>
+
+            <section id="parte2" class="content-section bg-white rounded-lg shadow-xl p-6 md:p-8 mb-10">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Parte 2: Dando Vida à Nave (Movimento)</h2>
+                <p class="text-gray-700 mb-4">Vamos programar os controles da nossa nave para que ela se mova para a esquerda e para a direita com as setas do teclado.</p>
+                <ol class="list-decimal list-inside space-y-4 text-gray-700">
+                    <li>
+                        <strong>Selecione o Ator Jogador:</strong> Garanta que a sua nave ("Rocketship") esteja selecionada.
+                    </li>
+                    <li>
+                        <strong>Movimento para a Direita:</strong>
+                        <ul class="list-disc list-inside ml-6 mt-2 space-y-2">
+                            <li>Vá até <span class="bg-yellow-100 text-yellow-800 font-mono px-2 py-1 rounded-md text-sm">Eventos</span> e arraste o bloco <span class="bg-yellow-200 text-yellow-900 font-mono px-2 py-1 rounded-md text-sm">quando a tecla [espaço] for pressionada</span>.</li>
+                            <li>Clique em [espaço] e mude para [seta para a direita].</li>
+                            <li>Vá para <span class="bg-blue-100 text-blue-800 font-mono px-2 py-1 rounded-md text-sm">Movimento</span> e encaixe o bloco <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">adicione 10 a x</span>.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Movimento para a Esquerda:</strong>
+                        <ul class="list-disc list-inside ml-6 mt-2 space-y-2">
+                            <li>Arraste outro bloco <span class="bg-yellow-200 text-yellow-900 font-mono px-2 py-1 rounded-md text-sm">quando a tecla [espaço] for pressionada</span> e mude para [seta para a esquerda].</li>
+                            <li>Em <span class="bg-blue-100 text-blue-800 font-mono px-2 py-1 rounded-md text-sm">Movimento</span>, pegue <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">adicione 10 a x</span>, mas mude o valor para <span class="font-bold">-10</span>.</li>
+                        </ul>
+                    </li>
+                </ol>
+                <p class="mt-4 bg-green-50 border-l-4 border-green-500 p-4 rounded-md text-green-700">
+                    <strong>Teste seu código!</strong> Clique na bandeira verde e use as setas. Sua nave se move? Ótimo!
+                </p>
+            </section>
+
+            <section id="parte3" class="content-section bg-white rounded-lg shadow-xl p-6 md:p-8 mb-10">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Parte 3: Criando as Estrelas Cadentes</h2>
+                <p class="text-gray-700 mb-4">Um jogo de coleta precisa de algo para ser coletado! Vamos adicionar as estrelas.</p>
+                <ol class="list-decimal list-inside space-y-4 text-gray-700">
+                    <li>
+                        <strong>Escolha o Ator "Estrela":</strong> Clique em "Selecione um Ator" e escolha a "Star".
+                    </li>
+                    <li>
+                        <strong>Faça a Estrela Cair:</strong>
+                        <ul class="list-disc list-inside ml-6 mt-2 space-y-2">
+                            <li>Com o ator "Star" selecionado, arraste <span class="bg-yellow-200 text-yellow-900 font-mono px-2 py-1 rounded-md text-sm">quando bandeira verde for clicada</span>.</li>
+                            <li>Em <span class="bg-blue-100 text-blue-800 font-mono px-2 py-1 rounded-md text-sm">Movimento</span>, pegue <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">vá para x: [] y: []</span>. No espaço <span class="font-bold">y</span>, digite <span class="font-bold">180</span>.</li>
+                            <li>Para o <span class="font-bold">x</span>, vá em <span class="bg-green-100 text-green-800 font-mono px-2 py-1 rounded-md text-sm">Operadores</span> e arraste <span class="bg-green-200 text-green-900 font-mono px-2 py-1 rounded-md text-sm">número aleatório entre [1] e [10]</span> para dentro do espaço <span class="font-bold">x</span>. Mude os valores para <span class="font-bold">-220</span> e <span class="font-bold">220</span>.</li>
+                            <li>Em <span class="bg-orange-100 text-orange-800 font-mono px-2 py-1 rounded-md text-sm">Controle</span>, arraste um loop <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">sempre</span> e encaixe logo abaixo.</li>
+                            <li>Dentro do <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">sempre</span>, coloque <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">adicione -5 a y</span>.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="parte4" class="content-section bg-white rounded-lg shadow-xl p-6 md:p-8 mb-10">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Parte 4: Criando a Pontuação</h2>
+                <p class="text-gray-700 mb-4">A parte mais legal de um jogo é marcar pontos!</p>
+                <ol class="list-decimal list-inside space-y-4 text-gray-700">
+                    <li>
+                        <strong>Crie uma Variável:</strong>
+                        <ul class="list-disc list-inside ml-6 mt-2 space-y-2">
+                            <li>Na categoria <span class="bg-red-100 text-red-800 font-mono px-2 py-1 rounded-md text-sm">Variáveis</span>, clique em "Criar uma Variável".</li>
+                            <li>Dê o nome de "Pontos" e clique em OK.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Zerar a Pontuação no Início:</strong>
+                        <ul class="list-disc list-inside ml-6 mt-2 space-y-2">
+                            <li>No código do seu <strong>Jogador</strong> (a nave), adicione:</li>
+                            <li><span class="bg-yellow-200 text-yellow-900 font-mono px-2 py-1 rounded-md text-sm">quando bandeira verde for clicada</span></li>
+                            <li><span class="bg-red-200 text-red-900 font-mono px-2 py-1 rounded-md text-sm">mude [Pontos] para 0</span></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Marcar Pontos! (No código da Estrela):</strong>
+                        <ul class="list-disc list-inside ml-6 mt-2 space-y-2">
+                            <li>Dentro do loop <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">sempre</span> da Estrela, pegue o bloco <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">se &lt; &gt; então</span> e coloque-o <span class="font-bold">antes</span> do bloco <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">adicione -5 a y</span> (Correção do PDF para melhor detecção).</li>
+                            <li>Em <span class="bg-cyan-100 text-cyan-800 font-mono px-2 py-1 rounded-md text-sm">Sensores</span>, pegue <span class="bg-cyan-200 text-cyan-900 font-mono px-2 py-1 rounded-md text-sm">&lt;tocando em [ponteiro do mouse]?&gt;</span> e coloque no espaço do <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">se</span>. Mude para o nome do seu ator jogador (ex: "Rocketship").</li>
+                            <li><strong>Dentro do <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">se</span></strong>, coloque:
+                                <ul class="list-disc list-inside ml-6 mt-2 space-y-2">
+                                    <li><span class="bg-red-200 text-red-900 font-mono px-2 py-1 rounded-md text-sm">adicione 1 a [Pontos]</span></li>
+                                    <li>Duplique o bloco <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">vá para x: (número aleatório) y: 180</span> e coloque-o aqui.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="parte5" class="content-section bg-white rounded-lg shadow-xl p-6 md:p-8 mb-10">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Parte 5: O Que Acontece se a Estrela Cair no Chão?</h2>
+                <p class="text-gray-700 mb-4">E se o jogador não pegar a estrela? Ela precisa voltar para o céu.</p>
+                <ol class="list-decimal list-inside space-y-4 text-gray-700">
+                    <li>
+                        <strong>Detectando o Chão (No código da Estrela):</strong>
+                        <ul class="list-disc list-inside ml-6 mt-2 space-y-2">
+                            <li>Ainda dentro do loop <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">sempre</span>, arraste outro bloco <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">se &lt; &gt; então</span> e coloque-o logo abaixo do primeiro <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">se</span>.</li>
+                            <li>Vá em <span class="bg-green-100 text-green-800 font-mono px-2 py-1 rounded-md text-sm">Operadores</span> e pegue o bloco <span class="bg-green-200 text-green-900 font-mono px-2 py-1 rounded-md text-sm">&lt;[] < []&gt;</span>.</li>
+                            <li>No primeiro espaço, coloque <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">posição y</span> (bloco oval de <span class="bg-blue-100 text-blue-800 font-mono px-2 py-1 rounded-md text-sm">Movimento</span>).</li>
+                            <li>No segundo espaço, digite <span class="font-bold">-170</span>.</li>
+                            <li>Dentro deste novo <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">se</span>, duplique e coloque o bloco <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">vá para x: (número aleatório) y: 180</span>.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="desafio" class="content-section bg-white rounded-lg shadow-xl p-6 md:p-8 mb-10">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Desafio Final e Personalização</h2>
+                <p class="text-gray-700 mb-4">Seu jogo está funcionando! Agora é hora de deixar com a sua cara. Tente:</p>
+                <ul class="list-disc list-inside space-y-3 text-gray-700 mb-6">
+                    <li><strong>Adicionar Sons:</strong> Use o bloco <span class="bg-pink-100 text-pink-800 font-mono px-2 py-1 rounded-md text-sm">toque o som</span> para quando a estrela for coletada.</li>
+                    <li><strong>Aumentar a Dificuldade:</strong> Crie uma variável "Velocidade" e a use no bloco <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">adicione (Velocidade) a y</span>.</li>
+                    <li><strong>Adicionar um Perigo:</strong> Crie um "Meteoro". Se o jogador tocar nele, <span class="bg-red-200 text-red-900 font-mono px-2 py-1 rounded-md text-sm">adicione -1 a [Pontos]</span>.</li>
+                    <li><strong>Mudar as Fantasias:</strong> Personalize a aparência na aba "Fantasias".</li>
+                </ul>
+
+                <hr class="my-6">
+
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Como realizar os Desafios</h3>
+                
+                <!-- Acordeão para os desafios -->
+                <div class="space-y-4">
+                    <!-- Desafio 1: Sons -->
+                    <details class="bg-gray-50 p-4 rounded-lg shadow-sm group">
+                        <summary class="font-semibold text-lg text-gray-700 cursor-pointer list-none group-hover:text-indigo-600">
+                            1. Adicionar Sons (Música de Fundo e Coleta)
+                        </summary>
+                        <div class="mt-3 text-gray-600 space-y-2">
+                            <p><strong>Para Som de Coleta (no ator Estrela):</strong> Vá na aba "Sons", escolha um som (ex: "Collect"). No código, dentro do <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">se &lt;tocando em Jogador?&gt;</span>, adicione o bloco <span class="bg-pink-100 text-pink-800 font-mono px-2 py-1 rounded-md text-sm">inicie o som [Collect]</span>.</p>
+                            <p><strong>Para Música de Fundo (no Cenário):</strong> Selecione o Cenário, vá na aba "Sons", escolha uma música (ex: "Space"). No código do Cenário, crie um script: <span class="bg-yellow-200 text-yellow-900 font-mono px-2 py-1 rounded-md text-sm">quando bandeira verde for clicada</span> -> <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">sempre</span> -> <span class="bg-pink-100 text-pink-800 font-mono px-2 py-1 rounded-md text-sm">toque o som [Space] até o fim</span>.</p>
+                        </div>
+                    </details>
+
+                    <!-- Desafio 2: Dificuldade -->
+                    <details class="bg-gray-50 p-4 rounded-lg shadow-sm group">
+                        <summary class="font-semibold text-lg text-gray-700 cursor-pointer list-none group-hover:text-indigo-600">
+                            2. Aumentar a Dificuldade (Velocidade)
+                        </summary>
+                        <div class="mt-3 text-gray-600 space-y-2">
+                            <p>Crie uma variável "Velocidade".</p>
+                            <p>No código da <strong>Estrela</strong>, no início (<span class="bg-yellow-200 text-yellow-900 font-mono px-2 py-1 rounded-md text-sm">bandeira verde</span>), <span class="bg-red-200 text-red-900 font-mono px-2 py-1 rounded-md text-sm">mude [Velocidade] para -5</span>.</p>
+                            <p>No loop <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">sempre</span>, troque <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">adicione -5 a y</span> por <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">adicione (Velocidade) a y</span>.</p>
+                            <p>Dentro do <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">se &lt;tocando em Jogador?&gt;</span>, adicione <span class="bg-red-200 text-red-900 font-mono px-2 py-1 rounded-md text-sm">adicione -0.5 a [Velocidade]</span>. Isso torna o jogo mais rápido a cada ponto.</p>
+                        </div>
+                    </details>
+
+                    <!-- Desafio 3: Perigo -->
+                    <details class="bg-gray-50 p-4 rounded-lg shadow-sm group">
+                        <summary class="font-semibold text-lg text-gray-700 cursor-pointer list-none group-hover:text-indigo-600">
+                            3. Adicionar um Perigo (Meteoro)
+                        </summary>
+                        <div class="mt-3 text-gray-600 space-y-2">
+                            <p>Crie um novo ator ("Meteor").</p>
+                            <p>Copie o código da <strong>Estrela</strong> para o <strong>Meteoro</strong> (você pode arrastar o bloco de código de um ator para o outro).</p>
+                            <p>No código do Meteoro, <strong>modifique</strong> o bloco <span class="bg-orange-200 text-orange-900 font-mono px-2 py-1 rounded-md text-sm">se &lt;tocando em Jogador?&gt;</span>: troque <span class="bg-red-200 text-red-900 font-mono px-2 py-1 rounded-md text-sm">adicione 1 a [Pontos]</span> por <span class="bg-red-200 text-red-900 font-mono px-2 py-1 rounded-md text-sm">adicione -1 a [Pontos]</span>.</p>
+                            <p>Opcional: Mude a velocidade de queda do meteoro (ex: <span class="bg-blue-200 text-blue-900 font-mono px-2 py-1 rounded-md text-sm">adicione -3 a y</span>) para ser diferente da estrela.</p>
+                        </div>
+                    </details>
+
+                    <!-- Desafio 4: Fantasias -->
+                    <details class="bg-gray-50 p-4 rounded-lg shadow-sm group">
+                        <summary class="font-semibold text-lg text-gray-700 cursor-pointer list-none group-hover:text-indigo-600">
+                            4. Mudar as Fantasias
+                        </summary>
+                        <div class="mt-3 text-gray-600 space-y-2">
+                            <p>Selecione qualquer ator (Jogador, Estrela, Meteoro).</p>
+                            <p>Clique na aba "Fantasias" no canto superior esquerdo.</p>
+                            <p>Você pode usar as ferramentas de desenho para mudar as cores, adicionar formas, ou clicar no ícone de "Escolha uma Fantasia" para selecionar uma aparência totalmente nova da biblioteca do Scratch.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // --- Lógica para o Menu Mobile ---
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const sidebar = document.getElementById('sidebar');
+
+        mobileMenuButton.addEventListener('click', () => {
+            sidebar.classList.toggle('hidden');
+        });
+
+        // --- Lógica para destacar o link ativo no menu ao rolar ---
+        const sections = document.querySelectorAll('.content-section');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+        // Fecha o menu mobile ao clicar em um link (para telas pequenas)
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 768) { // md breakpoint
+                    sidebar.classList.add('hidden');
+                }
+            });
+        });
+
+        const observerOptions = {
+            root: null, // usa o viewport
+            rootMargin: '0px',
+            threshold: 0.4  // 40% da seção deve estar visível
+        };
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Remove a classe 'active' de todos
+                    sidebarLinks.forEach(link => {
+                        link.classList.remove('active');
+                    });
+
+                    // Adiciona 'active' ao link correspondente
+                    const id = entry.target.getAttribute('id');
+                    const activeLink = document.querySelector(`.sidebar-link[href="#${id}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observa todas as seções
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
+</body>
+</html>
